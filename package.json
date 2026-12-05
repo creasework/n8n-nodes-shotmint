@@ -1,0 +1,57 @@
+{
+  "name": "n8n-nodes-shotmint",
+  "version": "0.1.0",
+  "description": "Shotmint for n8n: website screenshots, URL or HTML to PDF, and page content as Markdown, on a pay-as-you-go key with 25 free renders a month.",
+  "license": "MIT",
+  "homepage": "https://shotmint.creasework.com/docs",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "screenshot",
+    "pdf",
+    "html-to-pdf",
+    "markdown",
+    "web-scraping",
+    "shotmint"
+  ],
+  "author": {
+    "name": "Creasework",
+    "email": "hello@creasework.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/creasework/n8n-nodes-shotmint.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/ShotmintApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Shotmint/Shotmint.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.4.3",
+    "eslint": "9.29.0",
+    "prettier": "3.6.2",
+    "release-it": "^19.0.4",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

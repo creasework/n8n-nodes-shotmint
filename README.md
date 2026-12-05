@@ -1,0 +1,42 @@
+# n8n-nodes-shotmint
+
+An [n8n](https://n8n.io) community node for [Shotmint](https://shotmint.creasework.com), a pay-as-you-go screenshot, PDF and page-content API.
+
+- **Screenshot**: PNG, JPEG or WebP of a URL or of your own HTML (full page, one element, phone emulation, dark mode, ad and chat-widget blocking, retina, thumbnails).
+- **PDF**: print a URL, up to 20 URLs merged into one file, or your HTML (A3 to Tabloid, margins, page numbers, header and footer templates, watermark, bookmarks, tagged PDF, document title and author).
+- **Page Content**: the main text of a page (or of a PDF link) as Markdown, plain text or clean HTML, with title, author and date. Useful before an AI step.
+- **Site Check** (free, 0 credits): up or down, SSL certificate expiry, redirect chain, security-header grade, broken links on a page, technologies used, DNS and email records (SPF, DMARC, DKIM), llms.txt.
+- **Account**: credits left on the key and its top-up link.
+
+The node can be used as a tool by n8n's AI Agent.
+
+## Installation
+
+In n8n: **Settings > Community Nodes > Install**, then enter `n8n-nodes-shotmint`. See the [n8n guide to community nodes](https://docs.n8n.io/integrations/community-nodes/installation/).
+
+## Credentials
+
+1. Get a key at [shotmint.creasework.com](https://shotmint.creasework.com): free, no signup, 25 renders refilled on the 1st of every month (UTC).
+2. In n8n, create a **Shotmint API** credential and paste the key. The credential test reads your balance.
+
+## Pricing
+
+1 credit per successful render; failed renders and site checks cost nothing. Prepaid packs with no subscription, credits never expire: EUR 5 for 2,000 renders, EUR 19 for 10,000, EUR 59 for 50,000. When a key runs out, the node's error names the link that tops up the same key.
+
+## Outputs
+
+- Screenshot and PDF: the file in the binary field you name (default `data`), plus `credits_remaining`, `page_status` (the HTTP status the target page answered with: 403 often means a bot wall, 404 an error page) and `file_name`.
+- Page Content, Site Check, Account: JSON, as described in the [API docs](https://shotmint.creasework.com/docs).
+
+## Compatibility
+
+Built with `@n8n/node-cli` 1.4 and tested on n8n 2.50. No runtime dependencies.
+
+## Resources
+
+- [API docs](https://shotmint.creasework.com/docs) · [OpenAPI](https://shotmint.creasework.com/openapi.json) · [MCP server](https://shotmint.creasework.com/mcp-server)
+- Support: hello@creasework.com
+
+## License
+
+[MIT](LICENSE.md)
