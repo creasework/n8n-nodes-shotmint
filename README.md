@@ -40,3 +40,27 @@ Built with `@n8n/node-cli` 1.4 and tested on n8n 2.50. No runtime dependencies.
 ## License
 
 [MIT](LICENSE.md)
+
+
+## Remote MCP Server (AI Agents)
+
+Shotmint also runs a hosted remote MCP server (Streamable HTTP & SSE, **27 tools**, official registry ID `com.creasework.shotmint/shotmint`) on the exact same pay-as-you-go API key:
+
+- **Endpoint (Streamable HTTP):** `https://shotmint.creasework.com/mcp`
+- **Endpoint (SSE):** `https://shotmint.creasework.com/sse`
+- **Server Card:** `https://shotmint.creasework.com/.well-known/mcp/server-card.json`
+- **Tools included:** Screenshots, HTML/URL to PDF, **Reusable Handlebars PDF Templates** (`pdf-templates`), **Chart.js Image API** (`render_chart`, `get_chart_url`), **Dynamic Image Templates** (`render_image_template`, `get_image_template_url`), Clean Markdown Extraction, and 8 free Site Checks (uptime, SSL, DNS, headers, links, redirects, tech, llms.txt).
+- **Free key (25 renders/month, no signup or card):** `curl -X POST https://shotmint.creasework.com/v1/keys/free` (or call the `get_free_key` MCP tool directly).
+
+```json
+{
+  "mcpServers": {
+    "shotmint": {
+      "url": "https://shotmint.creasework.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_SHOTMINT_KEY"
+      }
+    }
+  }
+}
+```
