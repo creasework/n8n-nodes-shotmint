@@ -27,7 +27,7 @@ export class ShotmintApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Free key with 25 renders a month at https://shotmint.creasework.com (no signup). Paid credits never expire.',
+				'Free key at https://shotmint.creasework.com (no signup or card). Paid credits never expire.',
 		},
 		{
 			displayName: 'Base URL',

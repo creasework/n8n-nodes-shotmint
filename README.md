@@ -5,7 +5,7 @@ An [n8n](https://n8n.io) community node for [Shotmint](https://shotmint.creasewo
 - **Screenshot**: PNG, JPEG or WebP of a URL or of your own HTML (full page, one element, phone emulation, dark mode, ad and chat-widget blocking, retina, thumbnails).
 - **PDF**: print a URL, up to 20 URLs merged into one file, or your HTML (A3 to Tabloid, margins, page numbers, header and footer templates, watermark, bookmarks, tagged PDF, document title and author).
 - **Page Content**: the main text of a page (or of a PDF link) as Markdown, plain text or clean HTML, with title, author and date. Useful before an AI step.
-- **Site Check** (free, 0 credits): up or down, SSL certificate expiry, redirect chain, security-header grade, broken links on a page, technologies used, DNS and email records (SPF, DMARC, DKIM), llms.txt.
+- **Site Check** (free, no credit used): up or down, SSL certificate expiry, redirect chain, security-header grade, broken links on a page, technologies used, DNS and email records (SPF, DMARC, DKIM), llms.txt.
 - **Account**: credits left on the key and its top-up link.
 
 The node can be used as a tool by n8n's AI Agent.
@@ -16,12 +16,12 @@ In n8n: **Settings > Community Nodes > Install**, then enter `n8n-nodes-shotmint
 
 ## Credentials
 
-1. Get a key at [shotmint.creasework.com](https://shotmint.creasework.com): free, no signup, 25 renders refilled on the 1st of every month (UTC).
+1. Get a key at [shotmint.creasework.com](https://shotmint.creasework.com): free, no signup or card, with a free allowance refilled on the 1st of every month (UTC). The current allowance is on the [pricing page](https://shotmint.creasework.com/pricing).
 2. In n8n, create a **Shotmint API** credential and paste the key. The credential test reads your balance.
 
 ## Pricing
 
-1 credit per successful render; failed renders and site checks cost nothing. Prepaid packs with no subscription, credits never expire: EUR 5 for 2,000 renders, EUR 19 for 10,000, EUR 59 for 50,000. When a key runs out, the node's error names the link that tops up the same key.
+One credit per successful render; failed renders and site checks cost nothing. Prepaid packs are one-time payments with no subscription, and credits never expire. Current packs and prices: [shotmint.creasework.com/pricing](https://shotmint.creasework.com/pricing). When a key runs out, the node's error names the link that tops up the same key.
 
 ## Outputs
 
@@ -44,13 +44,13 @@ Built with `@n8n/node-cli` 1.4 and tested on n8n 2.50. No runtime dependencies.
 
 ## Remote MCP Server (AI Agents)
 
-Shotmint also runs a hosted remote MCP server (Streamable HTTP & SSE, **27 tools**, official registry ID `com.creasework.shotmint/shotmint`) on the exact same pay-as-you-go API key:
+Shotmint also runs a hosted remote MCP server (Streamable HTTP & SSE, official registry ID `com.creasework.shotmint/shotmint`) on the exact same pay-as-you-go API key:
 
 - **Endpoint (Streamable HTTP):** `https://shotmint.creasework.com/mcp`
 - **Endpoint (SSE):** `https://shotmint.creasework.com/sse`
 - **Server Card:** `https://shotmint.creasework.com/.well-known/mcp/server-card.json`
-- **Tools included:** Screenshots, HTML/URL to PDF, **Reusable Handlebars PDF Templates** (`pdf-templates`), **Chart.js Image API** (`render_chart`, `get_chart_url`), **Dynamic Image Templates** (`render_image_template`, `get_image_template_url`), Clean Markdown Extraction, and 8 free Site Checks (uptime, SSL, DNS, headers, links, redirects, tech, llms.txt).
-- **Free key (25 renders/month, no signup or card):** `curl -X POST https://shotmint.creasework.com/v1/keys/free` (or call the `get_free_key` MCP tool directly).
+- **Tools include:** Screenshots, HTML/URL to PDF, **Reusable Handlebars PDF Templates** (`pdf-templates`), **Chart.js Image API** (`render_chart`, `get_chart_url`), **Dynamic Image Templates** (`render_image_template`, `get_image_template_url`), Clean Markdown Extraction, and free Site Checks (uptime, SSL, DNS, headers, links, redirects, tech, llms.txt).
+- **Free key (no signup or card):** `curl -X POST https://shotmint.creasework.com/v1/keys/free` (or call the `get_free_key` MCP tool directly).
 
 ```json
 {

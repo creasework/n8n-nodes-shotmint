@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-shotmint",
-  "version": "0.1.1",
-  "description": "Shotmint for n8n: website screenshots, URL or HTML to PDF, and page content as Markdown, on a pay-as-you-go key with 25 free renders a month.",
+  "version": "0.1.2",
+  "description": "Shotmint for n8n: website screenshots, URL or HTML to PDF, and page content as Markdown, on a pay-as-you-go key with a free monthly allowance and no signup.",
   "license": "MIT",
   "homepage": "https://shotmint.creasework.com/docs",
   "keywords": [

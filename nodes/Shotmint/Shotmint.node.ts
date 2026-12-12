@@ -151,7 +151,7 @@ export class Shotmint implements INodeType {
 						name: 'Site Check',
 						value: 'check',
 						description:
-							'Free (0 credits): uptime, SSL expiry, redirects, headers, broken links, tech, DNS, llms.txt',
+							'Free (no credit used): uptime, SSL expiry, redirects, headers, broken links, tech, DNS, llms.txt',
 					},
 				],
 				default: 'screenshot',
