@@ -19,9 +19,23 @@ In n8n: **Settings > Community Nodes > Install**, then enter `n8n-nodes-shotmint
 1. Get a key at [shotmint.creasework.com](https://shotmint.creasework.com): free, no signup or card, with a free allowance refilled on the 1st of every month (UTC). The current allowance is on the [pricing page](https://shotmint.creasework.com/pricing).
 2. In n8n, create a **Shotmint API** credential and paste the key. The credential test reads your balance.
 
-## Pricing
+## Pricing (EUR — Save 2 Months on Annual)
 
-One credit per successful render; failed renders and site checks cost nothing. Prepaid packs are one-time payments with no subscription, and credits never expire. Current packs and prices: [shotmint.creasework.com/pricing](https://shotmint.creasework.com/pricing). When a key runs out, the node's error names the link that tops up the same key.
+One credit per successful render; failed renders and site checks cost nothing.
+
+- **Free:** €0 — 15 renders/mo, no signup (`POST https://shotmint.creasework.com/v1/keys/free`)
+- **Starter:** **€15/mo** (`€150/yr`) — 3,000 credits/mo · 3 schedules · 10 monitors
+- **Pro *(Most Popular)*:** **€39/mo** (`€390/yr`) — 15,000 credits/mo · 30 schedules · **ProofVault RFC 3161 (12-mo)** · 50 monitors
+- **Agency:** **€129/mo** (`€1,290/yr`) — 75,000 credits/mo · 200 schedules · **ProofVault RFC 3161 (36-mo)** · 200 monitors
+- *One-time prepaid packs also available: €9 / 1,500 · €29 / 6,000 · €79 / 20,000 (never expire).*
+
+**1-Click Subscribe (mints API key automatically):** [Starter €15/mo](https://shotmint.creasework.com/buy/instant?pack=starter_monthly&ref=n8n) · [**Pro €39/mo**](https://shotmint.creasework.com/buy/instant?pack=pro_monthly&ref=n8n) · [Agency €129/mo](https://shotmint.creasework.com/buy/instant?pack=agency_monthly&ref=n8n) · [Manage plans & Billing Portal](https://shotmint.creasework.com/pricing)
+
+## Popular Recurring Automation Workflows
+
+- **Weekly Compliance Archive (RFC 3161):** Schedule Trigger → HTTP Request `POST /v1/schedules` (`mode: "evidence_rfc3161"`) → store verified `/verify/:id` proof link in Drive/Notion/Slack. ([ProofVault details](https://shotmint.creasework.com/compliance-archive))
+- **Website Visual Diff Monitor:** Schedule Trigger → Shotmint Visual Diff → notify Slack/Email when layout changes exceed threshold. ([Snapshot Watch details](https://shotmint.creasework.com/snapshot-watch))
+- **Automated Client Report PDF:** Cron/Webhook → Shotmint HTML/Handlebars Template-to-PDF + Brand Audit → email attachment.
 
 ## Outputs
 
@@ -42,12 +56,13 @@ Built with `@n8n/node-cli` 1.4 and tested on n8n 2.50. No runtime dependencies.
 [MIT](LICENSE.md)
 
 
-## Remote MCP Server (AI Agents)
+## Remote MCP Server (51 Tools, AI Agents & OAuth 2.1)
 
-Shotmint also runs a hosted remote MCP server (Streamable HTTP & SSE, official registry ID `com.creasework.shotmint/shotmint`) on the exact same pay-as-you-go API key:
+In n8n, add an **MCP Client Tool** node to your AI Agent (official registry ID `com.creasework.shotmint/shotmint`):
 
 - **Endpoint (Streamable HTTP):** `https://shotmint.creasework.com/mcp`
-- **Endpoint (SSE):** `https://shotmint.creasework.com/sse`
+- **Endpoint (Legacy SSE):** `https://shotmint.creasework.com/sse`
+- **Auth:** **OAuth 2.1** (RFC 9728 / RFC 8414 / RFC 7591 DCR + PKCE S256) or Bearer token (`Authorization: Bearer YOUR_SHOTMINT_KEY`)
 - **Server Card:** `https://shotmint.creasework.com/.well-known/mcp/server-card.json`
 - **Tools include:** Screenshots, HTML/URL to PDF, **Reusable Handlebars PDF Templates** (`pdf-templates`), **Chart.js Image API** (`render_chart`, `get_chart_url`), **Dynamic Image Templates** (`render_image_template`, `get_image_template_url`), Clean Markdown Extraction, and free Site Checks (uptime, SSL, DNS, headers, links, redirects, tech, llms.txt).
 - **Free key (no signup or card):** `curl -X POST https://shotmint.creasework.com/v1/keys/free` (or call the `get_free_key` MCP tool directly).
