@@ -24,12 +24,12 @@ In n8n: **Settings > Community Nodes > Install**, then enter `n8n-nodes-shotmint
 One credit per successful render; failed renders and site checks cost nothing.
 
 - **Free:** €0 — 15 renders/mo, no signup (`POST https://shotmint.creasework.com/v1/keys/free`)
-- **Starter:** **€15/mo** (`€150/yr`) — 3,000 credits/mo · 3 schedules · 10 monitors
-- **Pro *(Most Popular)*:** **€39/mo** (`€390/yr`) — 15,000 credits/mo · 30 schedules · **ProofVault RFC 3161 (12-mo)** · 50 monitors
-- **Agency:** **€129/mo** (`€1,290/yr`) — 75,000 credits/mo · 200 schedules · **ProofVault RFC 3161 (36-mo)** · 200 monitors
-- *One-time prepaid packs also available: €9 / 1,500 · €29 / 6,000 · €79 / 20,000 (never expire).*
+- **Starter:** **€12/mo** *(reg. €15/mo, `€150/yr`)* — 3,000 credits/mo · 3 schedules · 10 monitors
+- **Pro *(Most Popular)*:** **€31.20/mo** *(reg. €39/mo, `€390/yr`)* — 15,000 credits/mo · 30 schedules · **ProofVault RFC 3161 (12-mo)** · 50 monitors
+- **Agency:** **€103.20/mo** *(reg. €129/mo, `€1,290/yr`)* — 75,000 credits/mo · 200 schedules · **ProofVault RFC 3161 (36-mo)** · 200 monitors
+- *One-off jobs from €3 · Prepaid packs also available: €9 / 1,500 · €29 / 6,000 · €79 / 20,000 (never expire).*
 
-**1-Click Subscribe (mints API key automatically):** [Starter €15/mo](https://shotmint.creasework.com/buy/instant?pack=starter_monthly&ref=n8n) · [**Pro €39/mo**](https://shotmint.creasework.com/buy/instant?pack=pro_monthly&ref=n8n) · [Agency €129/mo](https://shotmint.creasework.com/buy/instant?pack=agency_monthly&ref=n8n) · [Manage plans & Billing Portal](https://shotmint.creasework.com/pricing)
+**Plans (`FOUNDING20` -20% × 3 mo auto-applied):** [Starter €12/mo](https://shotmint.creasework.com/pricing?ref=n8n) · [**Pro €31.20/mo**](https://shotmint.creasework.com/pricing?ref=n8n) · [Agency €103.20/mo](https://shotmint.creasework.com/pricing?ref=n8n) · [Manage plans & Billing Portal](https://shotmint.creasework.com/pricing?ref=n8n)
 
 ## Popular Recurring Automation Workflows
 
